@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>בקשה להצעת מחיר - ניהול ואחזקת מבנים</title>
+    <!-- שימוש ב-Tailwind CSS לעיצוב מהיר ומקצועי -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- פונט עברי יפה -->
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Heebo', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* עיצוב מותאם לתיבות סימון */
+        input[type="checkbox"] {
+            width: 1.2rem;
+            height: 1.2rem;
+            accent-color: #2563eb;
+        }
+        /* הדגשת שדות חובה שחסרים */
+        input:invalid:focus {
+            border-color: #ef4444;
+            ring-color: #fca5a5;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+
+    <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
+        
+        <!-- כותרת הטופס -->
+        <div class="bg-blue-600 px-6 py-8 text-center text-white">
+            <h1 class="text-3xl font-bold mb-2">בקשה להצעת מחיר</h1>
+            <p class="text-blue-100">ניהול ואחזקת מבנים</p>
+            <p class="text-sm mt-4 text-blue-50">אנא מלאו את הפרטים מטה כדי שנוכל להכין עבורכם הצעת מחיר מדויקת ומשתלמת.</p>
+        </div>
+
+        <form id="quoteForm" class="p-6 sm:p-10 space-y-8">
+            
+            <!-- חלק 1: פרטי איש קשר -->
+            <section>
+                <h2 class="text-xl font-semibold text-slate-800 border-b border-slate-200 pb-2 mb-4">פרטי איש קשר</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">שם מלא *</label>
+                        <input type="text" id="fullName" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">תפקיד (ועד בית / יזם / דייר) *</label>
+                        <input type="text" id="role" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">טלפון נייד *</label>
+                        <input type="tel" id="phone" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">כתובת דוא"ל</label>
+                        <input type="email" id="email" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors">
+                    </div>
+                </div>
+            </section>
+
+            <!-- חלק 2: פרטי המבנה -->
+            <section>
+                <h2 class="text-xl font-semibold text-slate-800 border-b border-slate-200 pb-2 mb-4">פרטי המבנה</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-slate-700 mb-1">כתובת הבניין (רחוב, מספר ועיר) *</label>
+                        <input type="text" id="address" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">מספר קומות *</label>
+                        <input type="number" id="floors" min="1" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">מספר דירות בבניין *</label>
+                        <input type="number" id="apartments" min="1" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">מספר מעליות *</label>
+                        <input type="number" id="elevatorsCount" min="0" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">חברת מעליות (מי נותן השירות?)</label>
+                        <input type="text" id="elevatorCompany" placeholder="למשל: שינדלר, אלקטרה, קונה..." class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">צריכת חשמל חודשית ממוצעת (בש"ח)</label>
+                        <input type="number" id="electricityCost" placeholder="סכום משוער של חשבון ועד הבית" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">מספר כניסות לבניין</label>
+                        <input type="number" id="entrances" min="1" value="1" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors">
+                    </div>
+                </div>
+            </section>
+
+            <!-- חלק 3: מערכות ותשתיות -->
+            <section>
+                <h2 class="text-xl font-semibold text-slate-800 border-b border-slate-200 pb-2 mb-4">האם קיים משהו נוסף בבניין?</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                    <label class="flex items-center space-x-2 space-x-reverse cursor-pointer">
+                        <input type="checkbox" class="system-cb" value="חניון">
+                        <span class="text-slate-700">חניון (תת קרקעי/עילי)</span>
+                    </label>
+                    <label class="flex items-center space-x-2 space-x-reverse cursor-pointer">
+                        <input type="checkbox" class="system-cb" value="חדר כושר">
+                        <span class="text-slate-700">חדר כושר</span>
+                    </label>
+                    <label class="flex items-center space-x-2 space-x-reverse cursor-pointer">
+                        <input type="checkbox" class="system-cb" value="בית כנסת">
+                        <span class="text-slate-700">בית כנסת</span>
+                    </label>
+                    <label class="flex items-center space-x-2 space-x-reverse cursor-pointer">
+                        <input type="checkbox" class="system-cb" value="מועדון דיירים">
+                        <span class="text-slate-700">מועדון דיירים</span>
+                    </label>
+                    <label class="flex items-center space-x-2 space-x-reverse cursor-pointer">
+                        <input type="checkbox" class="system-cb" value="בריכת שחייה">
+                        <span class="text-slate-700">בריכת שחייה</span>
+                    </label>
+                    <label class="flex items-center space-x-2 space-x-reverse cursor-pointer">
+                        <input type="checkbox" class="system-cb" value="משאבות מים">
+                        <span class="text-slate-700">משאבות מים</span>
+                    </label>
+                    <label class="flex items-center space-x-2 space-x-reverse cursor-pointer">
+                        <input type="checkbox" class="system-cb" value="גנרטור חירום">
+                        <span class="text-slate-700">גנרטור חירום</span>
+                    </label>
+                    <label class="flex items-center space-x-2 space-x-reverse cursor-pointer">
+                        <input type="checkbox" class="system-cb" value="גינה">
+                        <span class="text-slate-700">גינה / שטחי גינון</span>
+                    </label>
+                    <label class="flex items-center space-x-2 space-x-reverse cursor-pointer">
+                        <input type="checkbox" class="system-cb" value="ספרינקלרים">
+                        <span class="text-slate-700">מערכת ספרינקלרים</span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- חלק 4: מערכות משותפות -->
+            <section>
+                <h2 class="text-xl font-semibold text-slate-800 border-b border-slate-200 pb-2 mb-4">מערכות משותפות</h2>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">האם יש לכם מערכות משותפות עם בניינים סמוכים? *</label>
+                    <div class="flex space-x-4 space-x-reverse">
+                        <label class="flex items-center">
+                            <input type="radio" name="sharedSystems" value="כן" class="ml-2"> כן
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="sharedSystems" value="לא" checked class="ml-2"> לא
+                        </label>
+                    </div>
+                    <input type="text" id="sharedDetails" placeholder="אם כן, אנא פרט (למשל: חניון משותף, משאבות משותפות...)" class="mt-2 w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors">
+                </div>
+            </section>
+
+            <!-- חלק 5: הערות -->
+            <section>
+                <h2 class="text-xl font-semibold text-slate-800 border-b border-slate-200 pb-2 mb-4">מידע נוסף</h2>
+                <textarea id="notes" rows="4" placeholder="האם יש דברים מיוחדים שחשוב שנדע?" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"></textarea>
+            </section>
+
+            <!-- כפתור שליחה -->
+            <div class="pt-4">
+                <button type="submit" id="submitBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-8 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 text-lg flex items-center justify-center space-x-2 space-x-reverse">
+                    <span id="btnText">שלח בקשה לקבלת הצעת מחיר</span>
+                    <svg id="btnIcon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                </button>
+            </div>
+            
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('quoteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // שינוי ויזואלי של הכפתור כדי להראות פעולה
+            const btn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            btnText.innerText = "מעבד...";
+            btn.classList.add('opacity-75', 'cursor-not-allowed');
+
+            try {
+                // --- מספר הטלפון המעודכן שלך ---
+                const yourWhatsAppNumber = "972587852456"; 
+
+                const fullName = document.getElementById('fullName').value;
+                const role = document.getElementById('role').value;
+                const phone = document.getElementById('phone').value;
+                const email = document.getElementById('email').value || 'לא הוזן';
+                
+                const address = document.getElementById('address').value;
+                const floors = document.getElementById('floors').value;
+                const apartments = document.getElementById('apartments').value;
+                const elevatorsCount = document.getElementById('elevatorsCount').value;
+                const elevatorCompany = document.getElementById('elevatorCompany').value || 'לא צוין';
+                const electricityCost = document.getElementById('electricityCost').value || 'לא צוין';
+                const entrances = document.getElementById('entrances').value;
+                
+                const sharedSystems = document.querySelector('input[name="sharedSystems"]:checked').value;
+                const sharedDetails = document.getElementById('sharedDetails').value;
+
+                const systems = [];
+                document.querySelectorAll('.system-cb:checked').forEach(cb => systems.push(cb.value));
+                const systemsText = systems.length > 0 ? systems.join(', ') : 'אין';
+
+                const notes = document.getElementById('notes').value || 'אין הערות';
+
+                const message = `
+*פנייה חדשה - הצעת מחיר לניהול מבנה* 🏢
+-----------------------------
+*👤 איש קשר:* ${fullName} (${role})
+*📞 טלפון:* ${phone}
+*📧 אימייל:* ${email}
+
+*📍 פרטי הבניין:*
+כתובת: ${address}
+קומות: ${floors} | דירות: ${apartments} | כניסות: ${entrances}
+
+*🏗️ מערכות ומעליות:*
+מספר מעליות: ${elevatorsCount}
+חברת מעליות: ${elevatorCompany}
+צריכת חשמל משוערת: ${electricityCost} ש"ח
+
+*⚙️ שטחים נוספים בבניין:*
+${systemsText}
+
+*🔗 מערכות משותפות עם שכנים:*
+${sharedSystems}${sharedDetails ? ' - ' + sharedDetails : ''}
+
+*📝 הערות נוספות:*
+${notes}
+                `.trim();
+
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappUrl = `https://wa.me/${yourWhatsAppNumber}?text=${encodedMessage}`;
+                
+                // פתיחת הוואטסאפ
+                window.location.href = whatsappUrl;
+
+                // החזרת הכפתור למצב רגיל אחרי זמן קצר
+                setTimeout(() => {
+                    btnText.innerText = "שלח בקשה לקבלת הצעת מחיר";
+                    btn.classList.remove('opacity-75', 'cursor-not-allowed');
+                }, 2000);
+
+            } catch (error) {
+                console.error(error);
+                alert("חלה שגיאה בשליחה. אנא וודאו שכל השדות מלאים כראוי.");
+                btnText.innerText = "שלח בקשה לקבלת הצעת מחיר";
+                btn.classList.remove('opacity-75', 'cursor-not-allowed');
+            }
+        });
+    </script>
+</body>
+</html>
